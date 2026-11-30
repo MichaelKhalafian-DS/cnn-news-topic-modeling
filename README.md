@@ -45,6 +45,7 @@ across CNN news articles.
 - Used seven annual time slices.
 - Applied Expectation-Maximization.
 - Examined changes in topic vocabulary over time.
+- Saved the trained model for future use.
 
 ## Results
 
@@ -66,6 +67,20 @@ football, tennis and legal affairs.
 | 2020 | health, coronavirus, covid, medical |
 | 2022 | health, coronavirus, covid, cases |
 
+The changing prominence of healthcare-related
+terminology illustrates how Dynamic Topic Modeling
+can capture temporal changes in news coverage.
+
+## Visualizations
+
+### Topic Coherence by Year
+
+![Topic Coherence](coherence.png)
+
+### Topic Evolution Over Time
+
+![Topic Evolution](topic_evolution.png)
+
 ## Repository Structure
 
 | File | Description |
@@ -76,6 +91,8 @@ football, tennis and legal affairs.
 | UseDTM.py | Historical topic exploration |
 | results.zip | Saved LDA models and results |
 | DTM_results.zip | Saved DTM model and results |
+| coherence.png | Yearly coherence visualization |
+| topic_evolution.png | Temporal topic visualization |
 | requirements.txt | Python dependencies |
 
 ## Using the Pretrained Models
@@ -86,12 +103,22 @@ football, tennis and legal affairs.
 4. Install the libraries listed in requirements.txt.
 5. Run UseModel.py or UseDTM.py.
 
-UseModel.py accepts news articles as input.
+### Standard LDA
 
-UseDTM.py accepts a year between 2016 and 2022.
+Run UseModel.py and enter a news article.
+
+The model returns the three most relevant topics,
+their estimated probabilities and associated keywords.
+
+### Dynamic Topic Modeling
+
+Run UseDTM.py and enter a year between 2016 and 2022.
+
+The model displays the discovered topics and their
+associated keywords for the selected year.
 
 No dataset download or model retraining is required
-for inference.
+when using the saved models.
 
 Only load serialized models from trusted sources.
 
@@ -104,6 +131,19 @@ Only load serialized models from trusted sources.
 - Matplotlib
 - SciPy
 
+## Skills Demonstrated
+
+- Natural Language Processing
+- Unsupervised Machine Learning
+- Text Preprocessing
+- Feature Extraction
+- Topic Modeling
+- Temporal Data Analysis
+- Model Evaluation
+- Model Serialization
+- Data Visualization
+- Training Progress Logging
+
 ## Limitations
 
 - Training uses a sample of the original dataset.
@@ -114,8 +154,18 @@ Only load serialized models from trusted sources.
 - Historical topic distributions are learned jointly
   and do not represent future predictions.
 
+## Future Improvements
+
+- Improve removal of website formatting artifacts.
+- Experiment with larger training samples.
+- Evaluate additional topic modeling configurations.
+- Compare computational performance with Apache Spark
+  for standard LDA and distributed text processing.
+
 ## Author
 
-Michael Khalafian
+**Michael Khalafian**
 
 Honours Bachelor of Data Science — Seneca Polytechnic
+
+[GitHub Profile](https://github.com/MichaelKhalafian-DS)
